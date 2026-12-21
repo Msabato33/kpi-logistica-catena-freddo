@@ -1,7 +1,7 @@
 """Genera i dati SIMULATI del progetto: consegne a temperatura controllata di 5 filiali, 2026.
 
 I dati sono inventati (seed fisso, quindi sempre uguali) e servono solo a costruire e
-provare la dashboard dei KPI. Non sono dati di nessuna azienda reale.
+provare il calcolo dei KPI. Non sono dati di nessuna azienda reale.
 
 Uso:  python genera_dati.py      -> scrive i CSV nella cartella dati/
 """

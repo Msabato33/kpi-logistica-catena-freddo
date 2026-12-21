@@ -1,5 +1,5 @@
 """Grafici dei KPI con Python (matplotlib), salvati in immagini/.
-Anteprima dei risultati in attesa della dashboard Power BI.
+Un grafico per ogni domanda del progetto.
 
 Uso:  python analisi/grafici_kpi.py
 """

@@ -1,5 +1,4 @@
-"""Calcola i KPI con Pandas per controllare i numeri della dashboard Power BI.
-Se un numero in Power BI non coincide con questo, c'è un errore in una misura DAX.
+"""Calcola i KPI con Pandas e controlla che i totali tornino tra le tabelle.
 
 Uso:  python analisi/controllo_kpi.py
 """
