@@ -1,0 +1,6 @@
+id_filiale,filiale,regione,operatori_magazzino
+F01,Filiale Nord,Lombardia,22
+F02,Filiale Centro,Emilia-Romagna,30
+F03,Filiale Est,Veneto,18
+F04,Filiale Ovest,Piemonte,16
+F05,Filiale Sud,Puglia,20
