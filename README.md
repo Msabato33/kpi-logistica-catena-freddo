@@ -1,13 +1,13 @@
-# KPI di una rete logistica a temperatura controllata
+# KPI di una rete logistica a temperatura controllata creato da Sabato Mario 
 
-Progetto per monitorare la qualità delle consegne di una rete di 5 filiali che trasportano prodotti alimentari freschi e surgelati: modello dei dati, KPI calcolati in SQL e Python, analisi e grafici. Serve a esercitarmi sui KPI della logistica, il settore che sto studiando.
+Progetto per monitorare la qualità delle consegne di una rete di 5 filiali che trasportano prodotti alimentari freschi e surgelati: modello dei dati, KPI calcolati in SQL e Python, analisi e grafici. Serve a esercitarmi sui KPI della logistica, il settore che sto studiando
 
 ## In breve
 Un'azienda di trasporti porta ogni giorno cibo fresco (latticini, carne, verdura) e surgelato dai suoi magazzini ai supermercati e ai ristoranti. Per sapere se lavora bene deve misurare poche cose: se i camion arrivano in orario, se la merce arriva completa e intatta, se il fresco resta freddo per tutto il viaggio, se il magazzino sa davvero quanta merce ha. Questi numeri si chiamano **KPI** (Key Performance Indicator, indicatori di performance).
 
-Il progetto calcola questi KPI per 5 filiali, mese per mese, e li mette in grafici che fanno vedere subito dove c'è un problema.
+Il progetto calcola questi KPI per 5 filiali, mese per mese, e li mette in grafici che fanno vedere subito dove c'è un problema
 
-> **Dati simulati.** I dati sono generati da `genera_dati.py` (seed fisso) e non appartengono a nessuna azienda. Servono a costruire e provare il calcolo dei KPI.
+ **Dati simulati.** I dati sono generati da `genera_dati.py` (seed fisso) e non appartengono a nessuna azienda. Servono a costruire e provare il calcolo dei KPI
 
 ![Panoramica](immagini/panoramica.png)
 
@@ -32,6 +32,8 @@ Il progetto calcola questi KPI per 5 filiali, mese per mese, e li mette in grafi
 - **Filiale Ovest:** da settembre la puntualità scende dall'86-89% a circa il 61%, mentre le altre filiali restano intorno all'86%. È la causa principale dei ritardi della rete e il primo punto da indagare (cambio di giri, mezzi, personale).
 - **Filiale Sud:** da giugno ad agosto il 19% delle consegne di fresco (circa una su cinque) supera i 4 °C, contro meno dell'1% delle altre filiali. Problema di catena del freddo stagionale: da controllare mezzi refrigerati e tempi di scarico.
 - **Filiale Est:** accuratezza dell'inventario al 97,3%, la più bassa della rete (le altre sono tra 99,0% e 99,2%).
+- **Costo per collo:** 2,32 € in media, quasi uguale in tutte le filiali (da 2,31 a 2,34 €).
+- **Produttività di magazzino:** da 5,5 colli per ora lavorata (Filiale Nord) a 7,8 (Filiale Ovest).
 
 ![Puntualità](immagini/puntualita.png)
 ![Catena del freddo](immagini/catena_freddo.png)
@@ -45,6 +47,12 @@ Il progetto calcola questi KPI per 5 filiali, mese per mese, e li mette in grafi
 | Catena del freddo | mantenere il prodotto alla temperatura giusta dal produttore al cliente: fresco tra 0 e 4 °C, surgelato a -18 °C o meno |
 | Escursione termica | quando la temperatura esce da quei limiti, anche per poco |
 | Inventario | conteggio fisico della merce in magazzino, da confrontare con quella registrata nel sistema |
+
+## SQL e Python: chi fa cosa
+| Strumento | A cosa serve qui |
+|---|---|
+| SQL (`sql/schema_e_kpi.sql`) | crea le tabelle del database e interroga i dati per calcolare i KPI |
+| Python (`genera_dati.py`, `analisi/`) | genera i dati simulati, ricalcola i KPI per controllarli e disegna i grafici |
 
 ## Struttura
 ```
@@ -60,12 +68,18 @@ immagini/                 grafici
 MySQL, Python (Pandas, matplotlib).
 
 ## Come riprodurlo
+**Grafici e controllo dei numeri (Python)**
 ```
 pip install pandas numpy matplotlib
 python genera_dati.py
 python analisi/controllo_kpi.py
 python analisi/grafici_kpi.py
 ```
+
+**Database (MySQL Workbench)**
+1. In `sql/schema_e_kpi.sql` eseguire la parte iniziale, fino alla riga "Import dei CSV": crea il database e le tabelle.
+2. Importare i file della cartella `dati/` con Table Data Import Wizard, in quest'ordine: filiali, clienti, consegne, inventari, produttivita.
+3. Eseguire le query da 1 a 6.
 
 ---
 Mario Sabato · [LinkedIn](https://www.linkedin.com/in/mariosabato)
